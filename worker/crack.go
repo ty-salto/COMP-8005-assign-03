@@ -142,6 +142,7 @@ func crack(job *messages.JobMsg, numT int) *messages.ResultMsg {
 		myEnd := start + offE
         
 		wg.Go(func() {
+			fmt.Printf("[Thread - %d] created...\n",tid)
 			crackThread(job, charsetBytes, myStart, myEnd)
         })
 	}
